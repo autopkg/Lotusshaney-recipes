@@ -39,6 +39,19 @@ fi
 
 exit 0
 			</string>
+			<key>version_script</key>
+            <string><![CDATA[#!/bin/bash
+plist="/Applications/SourceTree.app/Contents/Info.plist"
+
+[[ -r "$plist" ]] || exit 1
+
+version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist") || exit 1
+build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist") || exit 1
+
+[[ -n "$version" && -n "$build" ]] || exit 1
+
+echo "$version.$build"
+]]></string>
 			<key>postinstall_script</key>
 			<string>#!/bin/sh
 /bin/chmod -R 755 /Applications/SourceTree.app
